@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Bb ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #351522, #10070c 75%);
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow: hidden;
+}
+.card {
+    width: 90%;
+    max-width: 430px;
+    padding: 35px 22px;
+    border: 1px solid #b77b86;
+    border-radius: 22px;
+    background: rgba(35, 12, 23, 0.92);
+    box-shadow: 0 0 35px #8b304d55;
+    position: relative;
+    z-index: 2;
+}
+.heart { font-size: 55px; animation: beat 1s infinite; }
+@keyframes beat {
+    50% { transform: scale(1.18); }
+}
+h1 { color: #f5c5d0; font-size: 29px; }
+p { color: #e8cbd3; line-height: 1.7; }
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+    min-height: 55px;
+    position: relative;
+}
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#yes {
+    background: linear-gradient(135deg, #f6b6c7, #c65b7b);
+    color: #310d1b;
+}
+#no {
+    background: #555;
+    color: white;
+    position: relative;
+}
+#message {
+    margin-top: 22px;
+    color: #ffd6e0;
+    font-size: 18px;
+    min-height: 48px;
+}
+.music {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: transparent;
+    color: #f5c5d0;
+    border: 1px solid #b77b86;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+}
+.floating {
+    position: fixed;
+    bottom: -30px;
+    color: #f49ab4;
+    animation: floatUp 7s linear infinite;
+    opacity: .6;
+    z-index: 1;
+}
+@keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="heart">❤️</div>
+    <h1>Can I Be Your Boyfriend, Bb?</h1>
+    <p>
+        There's something I've been wanting to ask you.
+        I've thought about it, and I want to ask you
+        something special.
+    </p>
+    <p>So, Bb... will you let me be your boyfriend? 🥺</p>
+
+    <div class="buttons">
+        <button id="yes" onclick="yesClick()">YES ❤️</button>
+        <button id="no" onclick="moveNo()">NO 💔</button>
+    </div>
+
+    <div id="message"></div>
+
+    <a class="music"
+       href="https://www.youtube.com/watch?v=Pzy3wYBxyRc"
+       target="_blank">
+       🎵 Play our song
+    </a>
+</div>
+
+<script>
+let clicks = 0;
+
+function yesClick() {
+    clicks++;
+
+    const message = document.getElementById("message");
+
+    if (clicks === 1) {
+        message.innerHTML = "Are you sure? 🥺❤️";
+    } else if (clicks === 2) {
+        message.innerHTML = "Are you really sure? 🥺💕";
+    } else if (clicks === 3) {
+        message.innerHTML = "You just made my heart so happy... ❤️";
+        setTimeout(() => {
+            window.location.href = "yes.html";
+        }, 1200);
+    }
+}
+
+function moveNo() {
+    const no = document.getElementById("no");
+    const maxX = Math.max(0, window.innerWidth - 110);
+    const maxY = Math.max(0, window.innerHeight - 70);
+
+    no.style.position = "fixed";
+    no.style.left = Math.random() * maxX + "px";
+    no.style.top = Math.random() * maxY + "px";
+}
+
+document.getElementById("no").addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNo();
+});
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = Math.random() > 0.5 ? "❤" : "♡";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+}
+setInterval(createHeart, 500);
+</script>
+</body>
+</html>
